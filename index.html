@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shrutikeerti Tiwari</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a2e;
+            --ink-soft: #4a4a68;
+            --ink-faint: #8888a4;
+            --lavender: #7B6CB5;
+            --lavender-deep: #5C4D99;
+            --lavender-pale: #EDE8F5;
+            --blue: #4A7CC9;
+            --blue-pale: #E4EDF8;
+            --slate: #F5F3FA;
+            --white: #FEFEFE;
+            --border: #DDD8EA;
+            --card-shadow: 0 1px 3px rgba(26,26,46,0.04), 0 8px 24px rgba(123,108,181,0.06);
+            --card-hover: 0 4px 12px rgba(26,26,46,0.06), 0 16px 40px rgba(123,108,181,0.10);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, sans-serif;
+            background: var(--white);
+            color: var(--ink);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection { background: var(--lavender-pale); color: var(--lavender-deep); }
+
+        /* ═══ NAV ═══ */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(254,254,254,0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 1100px; margin: 0 auto; padding: 0 40px;
+            height: 64px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem; font-weight: 700;
+            color: var(--ink); text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--ink-soft);
+            font-size: 0.88rem; font-weight: 600;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--lavender); }
+
+        .hamburger {
+            display: none; background: none; border: none; cursor: pointer; padding: 4px;
+            flex-direction: column; gap: 5px;
+        }
+        .hamburger span {
+            width: 22px; height: 2px; background: var(--ink); border-radius: 2px;
+        }
+
+        /* ═══ HERO ═══ */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 100px 40px 60px;
+            gap: 60px;
+        }
+        .hero-text { max-width: 500px; }
+        .hero-greeting {
+            font-size: 0.85rem; font-weight: 700;
+            color: var(--lavender);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 14px;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+        .hero-title em { font-style: italic; color: var(--lavender); }
+        .hero-desc {
+            color: var(--ink-soft);
+            font-size: 1.08rem;
+            line-height: 1.72;
+            margin-bottom: 28px;
+        }
+        .hero-socials {
+            display: flex; gap: 12px; margin-bottom: 32px;
+        }
+        .hero-socials a {
+            width: 42px; height: 42px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .hero-socials a:hover {
+            border-color: var(--lavender);
+            background: var(--lavender-pale);
+        }
+        .hero-socials svg { width: 18px; height: 18px; fill: var(--ink-soft); }
+        .hero-socials a:hover svg { fill: var(--lavender); }
+
+        .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 26px; border-radius: 8px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 600; font-size: 0.92rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-fill { background: var(--lavender); color: #fff; }
+        .btn-fill:hover { background: var(--lavender-deep); box-shadow: 0 4px 16px rgba(123,108,181,0.3); }
+        .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+        .btn-ghost:hover { border-color: var(--lavender); color: var(--lavender); }
+
+        .hero-photo-wrap {
+            display: flex; justify-content: center; align-items: center;
+            position: relative;
+        }
+        .hero-photo-frame {
+            position: relative;
+            width: 340px; height: 400px;
+            border-radius: 200px 200px 24px 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(123,108,181,0.15);
+        }
+        .hero-photo-frame img {
+            width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block;
+        }
+        .hero-photo-ring {
+            position: absolute;
+            width: 380px; height: 440px;
+            border-radius: 200px 200px 24px 24px;
+            background: linear-gradient(135deg, var(--lavender-pale) 0%, var(--blue-pale) 100%);
+            top: 50%; left: 50%;
+            transform: translate(-48%, -48%);
+            z-index: -1;
+        }
+
+        /* ═══ SECTION BASE ═══ */
+        section { padding: 100px 40px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .sec-eyebrow {
+            font-size: 0.78rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 2.5px;
+            color: var(--lavender); margin-bottom: 10px;
+        }
+        .sec-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+        .sec-lead {
+            color: var(--ink-soft); font-size: 1.05rem;
+            max-width: 540px; margin-bottom: 48px;
+        }
+
+        /* ═══ ABOUT ═══ */
+        #about { background: var(--slate); }
+        .about-layout {
+            max-width: 720px;
+        }
+        .about-prose p { color: var(--ink-soft); margin-bottom: 16px; font-size: 1.02rem; }
+        .about-prose strong { color: var(--ink); font-weight: 600; }
+        .stat-label { display: none; }
+
+        /* ═══ SKILLS (clean pills, no images) ═══ */
+        #skills { background: var(--white); }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .skill-block {
+            background: var(--slate);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+        }
+        .skill-block-title {
+            font-weight: 700; font-size: 0.92rem;
+            margin-bottom: 14px;
+            color: var(--ink);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .skill-block-title .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+        }
+        .skill-block:nth-child(1) .dot { background: var(--lavender); }
+        .skill-block:nth-child(2) .dot { background: var(--blue); }
+        .skill-block:nth-child(3) .dot { background: #E07A5F; }
+        .skill-items { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-item {
+            font-size: 0.84rem; font-weight: 500;
+            padding: 6px 14px; border-radius: 8px;
+            background: var(--white);
+            color: var(--ink-soft);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .skill-item:hover {
+            border-color: var(--lavender);
+            color: var(--lavender);
+            background: var(--lavender-pale);
+        }
+
+        /* ═══ EXPERIENCE ═══ */
+        #experience { background: var(--slate); }
+        .exp-list { display: flex; flex-direction: column; }
+        .exp-item {
+            display: grid; grid-template-columns: 180px 1fr; gap: 32px;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .exp-item:first-child { padding-top: 0; }
+        .exp-item:last-child { border-bottom: none; }
+        .exp-date { font-size: 0.85rem; font-weight: 600; color: var(--ink-faint); padding-top: 3px; }
+        .exp-role { font-weight: 700; font-size: 1.05rem; margin-bottom: 2px; }
+        .exp-org { color: var(--lavender); font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
+        .exp-details { color: var(--ink-soft); font-size: 0.94rem; }
+        .exp-details li { margin-bottom: 4px; margin-left: 16px; }
+        .exp-badge {
+            display: inline-block;
+            font-size: 0.72rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--lavender), var(--blue));
+            color: #fff;
+            padding: 4px 10px; border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        /* ═══ PROJECTS (with images) ═══ */
+        #projects { background: var(--white); }
+        .project-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+        }
+        .proj-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+        }
+        .proj-card:hover { box-shadow: var(--card-hover); }
+        .proj-card-img {
+            width: 100%; height: 175px;
+            object-fit: cover; display: block;
+        }
+        .proj-card-body { padding: 24px 26px 28px; }
+        .proj-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.12rem; font-weight: 700; margin-bottom: 4px;
+        }
+        .proj-sub {
+            font-size: 0.82rem; color: var(--lavender);
+            font-weight: 600; margin-bottom: 12px;
+        }
+        .proj-desc { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 16px; line-height: 1.6; }
+        .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .proj-tag {
+            font-size: 0.75rem; font-weight: 600;
+            padding: 4px 10px; border-radius: 6px;
+            background: var(--slate); color: var(--ink-soft);
+            border: 1px solid var(--border);
+        }
+
+        /* ═══ EXTRACURRICULARS ═══ */
+        #extra { background: var(--slate); }
+        .extra-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+        }
+        .extra-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+        }
+        .extra-card-title {
+            font-weight: 700; font-size: 1rem; margin-bottom: 8px;
+        }
+        .extra-card-org {
+            font-size: 0.85rem; color: var(--lavender); font-weight: 600; margin-bottom: 10px;
+        }
+        .extra-card-desc {
+            color: var(--ink-soft); font-size: 0.92rem; line-height: 1.6;
+        }
+
+        /* ═══ CONTACT ═══ */
+        #contact { background: var(--ink); color: #fff; }
+        #contact .sec-eyebrow { color: rgba(255,255,255,0.5); }
+        #contact .sec-heading { color: #fff; }
+        #contact .sec-lead { color: rgba(255,255,255,0.6); }
+        .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .c-link {
+            display: flex; align-items: center; gap: 16px;
+            text-decoration: none;
+            padding: 20px 24px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.2s;
+        }
+        .c-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); }
+        .c-icon {
+            width: 44px; height: 44px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .c-icon svg { width: 20px; height: 20px; }
+        .c-icon.em { background: rgba(123,108,181,0.2); }
+        .c-icon.em svg { fill: #b8a9d6; }
+        .c-icon.ph { background: rgba(74,124,201,0.2); }
+        .c-icon.ph svg { fill: #8bb0de; }
+        .c-icon.li { background: rgba(123,108,181,0.2); }
+        .c-icon.li svg { fill: #b8a9d6; }
+        .c-icon.gh { background: rgba(255,255,255,0.1); }
+        .c-icon.gh svg { fill: rgba(255,255,255,0.7); }
+        .c-label { font-size: 0.78rem; color: rgba(255,255,255,0.4); font-weight: 500; }
+        .c-value { color: #fff; font-weight: 600; font-size: 0.95rem; }
+
+        /* ═══ FOOTER ═══ */
+        footer {
+            background: var(--ink);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            text-align: center; padding: 28px 40px;
+            font-size: 0.82rem; color: rgba(255,255,255,0.35);
+        }
+
+        /* ═══ RESPONSIVE ═══ */
+        @media (max-width: 850px) {
+            .hero { grid-template-columns: 1fr; text-align: center; padding: 100px 24px 48px; gap: 36px; }
+            .hero-text { max-width: 100%; order: 2; }
+            .hero-photo-wrap { order: 1; }
+            .hero-photo-frame { width: 240px; height: 290px; }
+            .hero-photo-ring { width: 270px; height: 320px; }
+            .hero-links, .hero-socials { justify-content: center; }
+            .about-layout { max-width: 100%; }
+            .exp-item { grid-template-columns: 1fr; gap: 4px; }
+            .project-grid, .extra-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .contact-row { grid-template-columns: 1fr; }
+            section { padding: 64px 24px; }
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 64px; left: 0; width: 100%;
+                background: rgba(254,254,254,0.97);
+                backdrop-filter: blur(20px); padding: 20px 28px; gap: 18px;
+                border-bottom: 1px solid var(--border);
+            }
+            .hamburger { display: flex; }
+        }
+        @media (max-width: 600px) {
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="nav-name">Shrutikeerti.</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+    <div class="hero-text">
+        <div class="hero-greeting">Hello, I'm</div>
+        <h1 class="hero-title">Shrutikeerti<br>Tiwari</h1>
+        <p class="hero-desc">Data Science &amp; ML student at IIT Madras. I build ML pipelines, full-stack apps, and data-driven products — from quant finance to edtech.</p>
+        <div class="hero-socials">
+            <!-- UPDATE THESE LINKS WITH YOUR ACTUAL URLS -->
+            <a href="https://www.linkedin.com/in/shrutikeerti-tiwari" target="_blank" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://github.com/22f3002548" target="_blank" aria-label="GitHub">
+                <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+            <a href="mailto:tiwarishrutik@gmail.com" aria-label="Email">
+                <svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+            </a>
+        </div>
+        <div class="hero-links">
+            <a href="#projects" class="btn btn-fill">View Projects</a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+        </div>
+    </div>
+    <div class="hero-photo-wrap">
+        <div class="hero-photo-ring"></div>
+        <div class="hero-photo-frame">
+            <img src="profile.jpeg" alt="Shrutikeerti Tiwari">
+        </div>
+    </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+    <div class="container">
+        <div class="sec-eyebrow">About</div>
+        <h2 class="sec-heading">A bit about me</h2>
+        <div class="about-layout">
+            <div class="about-prose">
+                <p>I'm a <strong>BS in Data Science</strong> student at <strong>IIT Madras</strong> with hands-on experience in machine learning, data analysis, quantitative finance, and full-stack development.</p>
+                <p>At <strong>WorldQuant</strong>, I built predictive ML alpha models and automated trading signal workflows. At <strong>IIT Madras' Physics Department</strong>, I applied statistical methods to experimental research. I've also founded <strong>NeuroBridge</strong>, an AI-powered edtech startup in the Nirmaan pre-incubation program.</p>
+                <p>I'm looking for roles where I can apply my data science and engineering skills to solve real problems — whether that's in ML, analytics, product, or software engineering.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills">
+    <div class="container">
+        <div class="sec-eyebrow">Skills</div>
+        <h2 class="sec-heading">What I work with</h2>
+        <p class="sec-lead">Data science, machine learning, web development, and product thinking.</p>
+        <div class="skills-grid">
+            <div class="skill-block">
+                <div class="skill-block-title"><span class="dot"></span> Languages</div>
+                <div class="skill-items">
+                    <span class="skill-item">Python</span>
+                    <span class="skill-item">JavaScript</span>
+                    <span class="skill-item">Java</span>
+                    <span class="skill-item">SQL</span>
+                </div>
+            </div>
+            <div class="skill-block">
+                <div class="skill-block-title"><span class="dot"></span> ML & Data</div>
+                <div class="skill-items">
+                    <span class="skill-item">NumPy</span>
+                    <span class="skill-item">Pandas</span>
+                    <span class="skill-item">scikit-learn</span>
+                    <span class="skill-item">LightGBM</span>
+                    <span class="skill-item">TF-IDF</span>
+                    <span class="skill-item">Seaborn</span>
+                    <span class="skill-item">Matplotlib</span>
+                    <span class="skill-item">Logistic Regression</span>
+                    <span class="skill-item">Random Forest</span>
+                    <span class="skill-item">Hyperparameter Tuning</span>
+                    <span class="skill-item">Feature Engineering</span>
+                    <span class="skill-item">Cross-Validation</span>
+                </div>
+            </div>
+            <div class="skill-block">
+                <div class="skill-block-title"><span class="dot"></span> Tools & Frameworks</div>
+                <div class="skill-items">
+                    <span class="skill-item">Flask</span>
+                    <span class="skill-item">Git & GitHub</span>
+                    <span class="skill-item">Linux</span>
+                    <span class="skill-item">Jupyter</span>
+                    <span class="skill-item">REST APIs</span>
+                    <span class="skill-item">VS Code</span>
+                </div>
+            </div>
+            <div class="skill-block">
+                <div class="skill-block-title"><span class="dot" style="background:#81B29A;"></span> AI Tools</div>
+                <div class="skill-items">
+                    <span class="skill-item">Claude Code</span>
+                    <span class="skill-item">ChatGPT</span>
+                    <span class="skill-item">Gamma AI</span>
+                    <span class="skill-item">ElevenLabs</span>
+                    <span class="skill-item">Antigravity</span>
+                    <span class="skill-item">AI-Assisted Development</span>
+                    <span class="skill-item">Prompt Engineering</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+    <div class="container">
+        <div class="sec-eyebrow">Experience</div>
+        <h2 class="sec-heading">Where I've worked</h2>
+        <p class="sec-lead">Research, engineering, and startup experience across data science and product.</p>
+        <div class="exp-list">
+            <div class="exp-item">
+                <div class="exp-date">Mar 2024 – Oct 2025</div>
+                <div>
+                    <div class="exp-role">Research Consultant</div>
+                    <div class="exp-org">WorldQuant (Remote)</div>
+                    <div class="exp-details"><ul>
+                        <li>Developed and backtested predictive ML alpha models for global financial markets using Python, NumPy, Pandas, and scikit-learn</li>
+                        <li>Built regression and ensemble ML pipelines to identify high-performance trading signals</li>
+                        <li>Automated end-to-end alpha simulation workflows via a custom Python API wrapper</li>
+                    </ul></div>
+                </div>
+            </div>
+            <div class="exp-item">
+                <div class="exp-date">Apr 2025 – Mar 2026</div>
+                <div>
+                    <div class="exp-role">Research Intern</div>
+                    <div class="exp-org">Physics Department, IIT Madras</div>
+                    <div class="exp-details"><ul>
+                        <li>Conducted data analysis on experimental physics datasets using Python</li>
+                        <li>Applied statistical methods and visualization techniques to support active research projects</li>
+                    </ul></div>
+                </div>
+            </div>
+            <div class="exp-item">
+                <div class="exp-date">Apr 2026 – Present</div>
+                <div>
+                    <div class="exp-role">Co-Founder & Product Lead</div>
+                    <div class="exp-org">NeuroBridge — Nirmaan, IIT Madras</div>
+                    <div class="exp-details"><ul>
+                        <li>Selected into Nirmaan Pratham Cohort (500+ applicants); secured ₹2L pre-seed funding</li>
+                        <li>Building adaptive learning platform for neurodivergent children — dyslexia tools, ADHD pathways</li>
+                        <li>Leading end-to-end product development and technical architecture</li>
+                    </ul></div>
+                </div>
+            </div>
+            <div class="exp-item">
+                <div class="exp-date">Oct – Dec 2024</div>
+                <div>
+                    <div class="exp-role">Web Development Intern</div>
+                    <div class="exp-org">Ewebstore AI, Chennai</div>
+                    <div class="exp-details"><ul>
+                        <li>Built and deployed WordPress websites for retail and F&B clients</li>
+                        <li>Hands-on experience in no-code and low-code development workflows</li>
+                    </ul></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects">
+    <div class="container">
+        <div class="sec-eyebrow">Projects</div>
+        <h2 class="sec-heading">Things I've built</h2>
+        <p class="sec-lead">Academic work, competitions, automation tools, and startup products.</p>
+        <div class="project-grid">
+            <div class="proj-card">
+                <img class="proj-card-img" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80" alt="Placement Portal">
+                <div class="proj-card-body">
+                    <h3 class="proj-name">Placement Portal App</h3>
+                    <div class="proj-sub">App Dev 1 · IIT Madras · Grade: S</div>
+                    <p class="proj-desc">Full-stack placement portal with Flask, Jinja2, and Bootstrap. Features job listings, application tracking, and role-based access.</p>
+                    <div class="proj-tags">
+                        <span class="proj-tag">Flask</span><span class="proj-tag">Python</span><span class="proj-tag">Jinja2</span><span class="proj-tag">Bootstrap</span>
+                    </div>
+                </div>
+            </div>
+            <div class="proj-card">
+                <img class="proj-card-img" src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&q=80" alt="Comment Classifier">
+                <div class="proj-card-body">
+                    <h3 class="proj-name">Comment Category Prediction</h3>
+                    <div class="proj-sub">Kaggle Competition · IIT Madras · Grade: A</div>
+                    <p class="proj-desc">Multi-class text classification using Logistic Regression, Linear SVM, and LightGBM with TF-IDF. Ranked 352 / 2,000+ participants.</p>
+                    <div class="proj-tags">
+                        <span class="proj-tag">LightGBM</span><span class="proj-tag">TF-IDF</span><span class="proj-tag">NLP</span><span class="proj-tag">scikit-learn</span>
+                    </div>
+                </div>
+            </div>
+            <div class="proj-card">
+                <img class="proj-card-img" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80" alt="ACE API">
+                <div class="proj-card-body">
+                    <h3 class="proj-name">WorldQuant ACE API Wrapper</h3>
+                    <div class="proj-sub">Personal Project · Automation</div>
+                    <p class="proj-desc">Python API wrapper automating alpha expression generation, backtesting, and performance metric extraction on the WorldQuant ACE platform.</p>
+                    <div class="proj-tags">
+                        <span class="proj-tag">Python</span><span class="proj-tag">REST API</span><span class="proj-tag">Automation</span><span class="proj-tag">Quant Finance</span>
+                    </div>
+                </div>
+            </div>
+            <div class="proj-card">
+                <img class="proj-card-img" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="NeuroBridge">
+                <div class="proj-card-body">
+                    <h3 class="proj-name">NeuroBridge</h3>
+                    <div class="proj-sub">Nirmaan Pre-Incubation · IIT Madras</div>
+                    <p class="proj-desc">AI-powered adaptive learning platform for neurodivergent children. Dyslexia-first beachhead with ADHD and autism expansion.</p>
+                    <div class="proj-tags">
+                        <span class="proj-tag">AI/ML</span><span class="proj-tag">EdTech</span><span class="proj-tag">Accessibility</span><span class="proj-tag">Product</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ EXTRACURRICULARS ═══ -->
+<section id="extra">
+    <div class="container">
+        <div class="sec-eyebrow">Beyond Work</div>
+        <h2 class="sec-heading">Extracurriculars</h2>
+        <div class="extra-grid">
+            <div class="extra-card">
+                <div class="extra-card-title">WorldQuant IQC Workshop</div>
+                <div class="extra-card-org">IIT Madras BS Community</div>
+                <p class="extra-card-desc">Organised and facilitated a knowledge session on quantitative research and alpha development for the BS student community.</p>
+            </div>
+            <div class="extra-card">
+                <div class="extra-card-title">Adhyay — Tech Volunteer</div>
+                <div class="extra-card-org">Civil Services Society</div>
+                <p class="extra-card-desc">Contributing to website development and maintenance for the Adhyay Civil Services Society.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+    <div class="container">
+        <div class="sec-eyebrow">Contact</div>
+        <h2 class="sec-heading">Let's connect.</h2>
+        <p class="sec-lead">Open to internship and job opportunities. Feel free to reach out.</p>
+        <div class="contact-row">
+            <a href="mailto:tiwarishrutik@gmail.com" class="c-link">
+                <div class="c-icon em"><svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></div>
+                <div><div class="c-label">Email</div><div class="c-value">tiwarishrutik@gmail.com</div></div>
+            </a>
+            <a href="tel:+919555086633" class="c-link">
+                <div class="c-icon ph"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.004 1.004 0 011.01-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.1.31.03.66-.25.94l-2.2 2.28z"/></svg></div>
+                <div><div class="c-label">Phone</div><div class="c-value">+91 95550 86633</div></div>
+            </a>
+            <!-- UPDATE THESE LINKS WITH YOUR ACTUAL URLS -->
+            <a href="https://www.linkedin.com/in/shrutikeerti-tiwari" class="c-link" target="_blank">
+                <div class="c-icon li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+                <div><div class="c-label">LinkedIn</div><div class="c-value">Connect with me</div></div>
+            </a>
+            <a href="https://github.com/22f3002548" class="c-link" target="_blank">
+                <div class="c-icon gh"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
+                <div><div class="c-label">GitHub</div><div class="c-value">See my code</div></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>Built by Shrutikeerti Tiwari · 2026</footer>
+
+<script>
+    const burger = document.getElementById('burger');
+    const nl = document.getElementById('navLinks');
+    burger.addEventListener('click', () => nl.classList.toggle('open'));
+    nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nl.classList.remove('open')));
+</script>
+
+</body>
+</html>
